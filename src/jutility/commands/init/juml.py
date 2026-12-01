@@ -13,10 +13,10 @@ class Juml(Command):
             project_name = os.path.basename(os.getcwd())
 
         path_contents_dict = {
-            "src/$PROJECT_NAME$/models/INTERFACE.py":   MODEL_INTERFACE,
+            "src/$PROJECT_NAME$/models/interface.py":   MODEL_INTERFACE,
             "src/$PROJECT_NAME$/models/MODEL_1.py":     MODEL_CLASS,
             "src/$PROJECT_NAME$/models/__init__.py":    MODELS_INIT,
-            "src/$PROJECT_NAME$/data/INTERFACE.py":     DATASET_INTERFACE,
+            "src/$PROJECT_NAME$/data/interface.py":     DATASET_INTERFACE,
             "src/$PROJECT_NAME$/data/DATASET_1.py":     DATASET_CLASS,
             "src/$PROJECT_NAME$/data/__init__.py":      DATASETS_INIT,
             "src/$PROJECT_NAME$/commands/COMMAND_1.py": COMMAND_CLASS,
@@ -57,7 +57,7 @@ class MODEL_INTERFACE(juml.models.Model):
 MODEL_CLASS = """import torch
 import juml
 from jutility import cli
-from $PROJECT_NAME$.models.INTERFACE import MODEL_INTERFACE
+from $PROJECT_NAME$.models.interface import MODEL_INTERFACE
 
 class MODEL_1(MODEL_INTERFACE):
     def __init__(
@@ -89,7 +89,7 @@ class MODEL_1(MODEL_INTERFACE):
         ]
 """
 
-MODELS_INIT = """from $PROJECT_NAME$.models.INTERFACE import MODEL_INTERFACE
+MODELS_INIT = """from $PROJECT_NAME$.models.interface import MODEL_INTERFACE
 from $PROJECT_NAME$.models.MODEL_1 import MODEL_1
 from $PROJECT_NAME$.models.MODEL_2 import MODEL_2
 ...
@@ -119,7 +119,7 @@ DATASET_CLASS = """import torch
 import torch.utils.data
 import juml
 from jutility import cli
-from $PROJECT_NAME$.data.INTERFACE import DATASET_INTERFACE
+from $PROJECT_NAME$.data.interface import DATASET_INTERFACE
 
 class DATASET_1(DATASET_INTERFACE):
     def __init__(
@@ -150,7 +150,7 @@ class DATASET_1(DATASET_INTERFACE):
         ]
 """
 
-DATASETS_INIT = """from $PROJECT_NAME$.data.INTERFACE import DATASET_INTERFACE
+DATASETS_INIT = """from $PROJECT_NAME$.data.interface import DATASET_INTERFACE
 from $PROJECT_NAME$.data.DATASET_1 import DATASET_1
 from $PROJECT_NAME$.data.DATASET_2 import DATASET_2
 ...

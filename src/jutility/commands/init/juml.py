@@ -25,6 +25,7 @@ class Juml(Command):
             "src/$PROJECT_NAME$/framework.py":          FRAMEWORK_CLASS,
             "src/$PROJECT_NAME$/__init__.py":           SRC_INIT,
             "pyproject.toml":                           PYPROJECT_TOML,
+            "install.md":                               INSTALL_INSTRUCTIONS,
         }
         path_contents_dict = {
             k.replace("$PROJECT_NAME$", project_name):
@@ -293,4 +294,15 @@ version = "0.0.1"
 
 [project.scripts]
 $PROJECT_NAME$ = "$PROJECT_NAME$.framework:Framework.run"
+"""
+
+INSTALL_INSTRUCTIONS = """## Installation
+
+This package can be installed locally in "editable mode" with the following \
+commands:
+
+```
+python -m pip install -U pip
+python -m pip install -e .
+```
 """

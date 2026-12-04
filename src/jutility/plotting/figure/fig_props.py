@@ -102,8 +102,8 @@ class FigureProperties(PropertyDict):
             ncols=self._get("num_cols"),
             width_ratios=self._get_default("width_ratios", None),
             height_ratios=self._get_default("height_ratios", None),
-            wspace=space,
-            hspace=space,
+            wspace=self._get_default("wspace", space),
+            hspace=self._get_default("hspace", space),
             squeeze=False,
         )
         subfig_list = subfig_array.flatten().tolist()

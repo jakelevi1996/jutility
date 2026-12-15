@@ -5,6 +5,7 @@ from jutility.commands.init.from_dict import init_from_dict
 class Repo(Command):
     def run(
         self,
+        force: bool,
     ):
         path_contents_dict = {
             ".temp.py":     TEMP_PY,
@@ -13,12 +14,14 @@ class Repo(Command):
             "README.md":    EMPTY,
             ".gitignore":   GITIGNORE,
         }
-        init_from_dict(path_contents_dict)
+        init_from_dict(path_contents_dict, force)
         util.run_subprocess("git add -f .gitignore".split())
 
     @classmethod
     def get_cli_args(cls) -> list[cli.Arg]:
-        return []
+        return [
+            cli.Arg("force", action="store_true"),
+        ]
 
 EMPTY = ""
 

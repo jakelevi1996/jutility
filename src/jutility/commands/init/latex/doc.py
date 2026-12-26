@@ -11,9 +11,12 @@ class Doc(Command):
     ):
         main_tex_path   = os.path.join(dir_name, "main.tex")
         references_path = os.path.join(dir_name, "references.bib")
+        graphics_path   = os.path.relpath(".", dir_name)
+        main_tex_content = MAIN_TEX.replace("$GRAPHICSPATH$", graphics_path)
+
         path_contents_dict = {
-            main_tex_path:      MAIN_TEX,
-            references_path:    "",
+            main_tex_path: main_tex_content,
+            references_path: "",
         }
         init_from_dict(path_contents_dict, force)
 
@@ -44,7 +47,7 @@ MAIN_TEX = """\\documentclass[12pt]{article}
 \\usepackage{tikz}
 
 \\geometry{a4paper, margin=1in}
-\\graphicspath{{../..}}
+\\graphicspath{{$GRAPHICSPATH$}}
 \\usetikzlibrary{arrows.meta}
 \\hbadness 10000
 \\vbadness 10000
@@ -53,17 +56,21 @@ MAIN_TEX = """\\documentclass[12pt]{article}
 \\hyphenpenalty 10000
 \\exhyphenpenalty 10000
 \\tolerance 10000
+\\clubpenalty 10000
+\\widowpenalty 10000
 \\emergencystretch 1em
 \\allowdisplaybreaks
 
 \\begin{document}
 
+\\setlength{\\baselineskip}{1.5em}
+
 \\begin{center}
     \\LARGE
-    \\setlength{\\baselineskip}{1.4em}
+    \\setlength{\\baselineskip}{1.5em}
     \\textbf{Document Title \\\\ That Spans Multiple Lines} \\\\
-    \\vspace{12pt}
     \\normalsize
+    \\vspace{1em}
     Jake Levi $\\cdot$ \\today
 \\end{center}
 

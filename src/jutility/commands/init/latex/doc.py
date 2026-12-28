@@ -59,6 +59,7 @@ MAIN_TEX = """\\documentclass[12pt]{article}
 \\clubpenalty 10000
 \\widowpenalty 10000
 \\emergencystretch 1em
+\\setlength{\\jot}{0.8em}
 \\allowdisplaybreaks
 
 \\begin{document}

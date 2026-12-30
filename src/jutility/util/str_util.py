@@ -1,6 +1,9 @@
 import textwrap
 
 def remove_duplicate_substring(s: str, sub_str):
+    if sub_str == "":
+        return s
+
     duplicates = sub_str * 2
     while duplicates in s:
         s = s.replace(duplicates, sub_str)

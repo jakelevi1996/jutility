@@ -1,5 +1,14 @@
 from jutility import util
 
+def test_clean_string_empty_replacement():
+    assert util.clean_string("a / b!", replacement="") == "ab"
+    assert util.clean_string("!!!", replacement="") == ""
+    assert util.clean_string("a_ / _b", replacement="") == "a__b"
+
+def test_clean_string_collapses_repeated_replacements():
+    assert util.clean_string("a / b!") == "a_b_"
+    assert util.clean_string("a / b!", replacement="--") == "a--b--"
+
 def test_has_whitespace():
     assert util.has_whitespace("  abc  def \n ghi  \n")
     assert util.has_whitespace("  abc")
